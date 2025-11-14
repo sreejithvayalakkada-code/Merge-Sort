@@ -1,0 +1,105 @@
+Here is the link to the flowchart:
+https://app.diagrams.net/#G19-hswelclcqX_JpC-6iJOx8M4lYI8Ueq#%7B%22pageId%22%3A%22N246w_FRdcFeFc8NbK5t%22%7D
+Here is the link to the video:
+https://screenpal.com/content/video/cTX2fanF84N?top-banner=online-recorder-details
+Here is the link to the code:
+https://onecompiler.com/java/444kw6eyu
+Here is the actual code: 
+import java.util.*;
+
+public class MergeSortActivity {
+
+    static int comparisons = 0;
+    static int swaps = 0;
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Read size
+        int size = sc.nextInt();
+        int[] arr = new int[size];
+
+        // Read array values
+        for (int i = 0; i < size; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        System.out.print("unsorted: ");
+        printArray(arr);
+
+        mergeSort(arr, 0, arr.length - 1);
+
+        System.out.print("\nsorted:   ");
+        printArray(arr);
+
+        System.out.println("\ncomparisons: " + comparisons);
+        System.out.println("swaps: " + swaps);
+    }
+
+
+    // ---------------- MERGE SORT ----------------
+
+    public static void mergeSort(int[] arr, int left, int right) {
+        if (left < right) {
+            int mid = (left + right) / 2;
+
+            mergeSort(arr, left, mid);
+            mergeSort(arr, mid + 1, right);
+
+            merge(arr, left, mid, right);
+        }
+    }
+
+    public static void merge(int[] arr, int left, int mid, int right) {
+
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+
+        int[] L = new int[n1];
+        int[] R = new int[n2];
+
+        for (int i = 0; i < n1; i++) L[i] = arr[left + i];
+        for (int j = 0; j < n2; j++) R[j] = arr[mid + 1 + j];
+
+        int i = 0, j = 0;
+        int k = left;
+
+        // Merge both halves
+        while (i < n1 && j < n2) {
+            comparisons++; // comparing L[i] and R[j]
+
+            if (L[i] <= R[j]) {
+                arr[k] = L[i];
+                swaps++;
+                i++;
+            } else {
+                arr[k] = R[j];
+                swaps++;
+                j++;
+            }
+            k++;
+        }
+
+        // Copy remaining L[]
+        while (i < n1) {
+            arr[k] = L[i];
+            swaps++;
+            i++;
+            k++;
+        }
+
+        // Copy remaining R[]
+        while (j < n2) {
+            arr[k] = R[j];
+            swaps++;
+            j++;
+            k++;
+        }
+    }
+
+
+    public static void printArray(int[] arr) {
+        for (int x : arr) System.out.print(x + " ");
+        System.out.println();
+    }
+}
